@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Basics Tutorial</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#657084;--primary:#3776ab;--accent:#ffd343;--border:#e3e8f0}
+body.dark{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#aab4c3;--primary:#5da9e9;--border:#374151}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#3776ab,#234d6f);color:#fff;padding:34px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(30px,5vw,48px)}
+header p{margin:8px auto 0;max-width:700px;opacity:.9}
+.layout{display:flex;max-width:1250px;margin:auto;min-height:calc(100vh - 160px)}
+aside{width:270px;padding:22px 14px;border-right:1px solid var(--border);position:sticky;top:0;height:calc(100vh - 0px);overflow:auto;background:var(--bg)}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text);padding:12px 14px;border-radius:10px;margin:4px 0;cursor:pointer;font-size:15px}
+nav button:hover,nav button.active{background:var(--primary);color:white}
+main{flex:1;padding:28px;min-width:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+input,.btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;padding:10px 13px}
+input{flex:1;min-width:180px}
+.btn{cursor:pointer;font-weight:600}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 6px 20px #00000008}
+h2{margin-top:0}
+.tip{border-left:5px solid var(--accent);background:#fff8d9;color:#4b4300;padding:12px 15px;border-radius:8px}
+body.dark .tip{background:#3b3515;color:#fff0a0}
+pre{background:#111827;color:#e5e7eb;border-radius:12px;padding:18px;overflow:auto;position:relative}
+code{font-family:"Cascadia Code",Consolas,monospace}
+.copy{float:right;margin-top:-8px;background:#374151;color:#fff;border:0;padding:6px 10px;border-radius:7px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.concept{padding:17px;border:1px solid var(--border);border-radius:12px}
+.progress-wrap{height:10px;background:var(--border);border-radius:99px;overflow:hidden}
+.progress{height:100%;width:0;background:var(--accent);transition:.3s}
+.quiz-option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;cursor:pointer}
+.quiz-option.correct{border-color:#22c55e;background:#dcfce7;color:#166534}
+.quiz-option.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b}
+.result{font-weight:700;margin-top:12px}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){
+ aside{display:none}.layout{display:block}main{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐍 Python Basics Tutorial</h1>
+  <p>Learn Python from zero with simple lessons, examples, practice questions and an interactive quiz.</p>
+</header>
+
+<div class="layout">
+<aside>
+  <h3>📚 Lessons</h3>
+  <nav id="nav"></nav>
+  <hr>
+  <small>Progress</small>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <p id="progressText">0% complete</p>
+</aside>
+
+<main>
+<div class="toolbar">
+  <input id="search" placeholder="🔎 Search lessons..." oninput="filterLessons()">
+  <button class="btn" onclick="toggleDark()">🌙 Theme</button>
+  <button class="btn" onclick="resetProgress()">↻ Reset</button>
+</div>
+
+<section id="content"></section>
+</main>
+</div>
+<footer>Made for Python beginners • Learn → Practice → Repeat 🚀</footer>
+
+<script>
+const lessons = [
+{title:"Python Introduction", icon:"🐍", body:`
+<h2>Python Introduction</h2>
+<p>Python is a popular, beginner-friendly programming language. It is used for websites, automation, data science, AI and many other projects.</p>
+<div class="grid">
+<div class="concept"><b>Easy</b><br>Simple and readable syntax.</div>
+<div class="concept"><b>Popular</b><br>Used in many industries.</div>
+<div class="concept"><b>Versatile</b><br>Useful for web, data, AI and automation.</div>
+</div>
+<div class="tip"><b>Beginner tip:</b> Don't try to memorize everything. Write small programs and practice regularly.</div>`},
+
+{title:"Python Rules & Syntax", icon:"📏", body:`
+<h2>Rules & Syntax</h2>
+<p>Python uses indentation to organize blocks of code. Usually, 4 spaces are used for indentation.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>if age >= 18:
+    print("You are an adult")</code></pre>
+<p>Python is case-sensitive: <code>Name</code> and <code>name</code> are different.</p>`},
+
+{title:"Variables", icon:"📦", body:`
+<h2>Variables</h2>
+<p>A variable stores a value. You create one by assigning a value with <code>=</code>.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>name = "Sushma"
+age = 18
+course = "Python"</code></pre>
+<p><b>Rules:</b> start with a letter or underscore, don't start with a number, and don't use Python keywords.</p>`},
+
+{title:"Data Types", icon:"🔢", body:`
+<h2>Data Types</h2>
+<div class="grid">
+<div class="concept"><b>str</b><br>"Hello"</div>
+<div class="concept"><b>int</b><br>25</div>
+<div class="concept"><b>float</b><br>3.14</div>
+<div class="concept"><b>bool</b><br>True / False</div>
+<div class="concept"><b>list</b><br>[1, 2, 3]</div>
+<div class="concept"><b>dict</b><br>{"name":"Asha"}</div>
+</div>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>x = 10
+print(type(x))</code></pre>`},
+
+{title:"Input & Output", icon:"⌨️", body:`
+<h2>Input & Output</h2>
+<p><code>print()</code> displays information. <code>input()</code> takes text from the user.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>name = input("Enter your name: ")
+print("Hello", name)</code></pre>
+<div class="tip">Remember: <code>input()</code> normally returns a string. Use <code>int()</code> when you need a whole number.</div>`},
+
+{title:"Operators", icon:"➕", body:`
+<h2>Operators</h2>
+<p>Operators perform calculations and comparisons.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>a = 10
+b = 3
+print(a + b)   # addition
+print(a - b)   # subtraction
+print(a * b)   # multiplication
+print(a / b)   # division
+print(a % b)   # remainder</code></pre>`},
+
+{title:"If / Else", icon:"🔀", body:`
+<h2>If / Else</h2>
+<p>Conditional statements let your program make decisions.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>marks = 75
+
+if marks >= 50:
+    print("Pass")
+else:
+    print("Try again")</code></pre>`},
+
+{title:"Loops", icon:"🔁", body:`
+<h2>Loops</h2>
+<p>Loops repeat code. A <code>for</code> loop is useful when you know what you want to iterate over.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>for i in range(5):
+    print(i)</code></pre>
+<p>This prints 0, 1, 2, 3 and 4.</p>`},
+
+{title:"Lists", icon:"📝", body:`
+<h2>Lists</h2>
+<p>A list stores multiple values in one variable.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>fruits = ["apple", "banana", "mango"]
+
+print(fruits[0])
+fruits.append("orange")
+print(fruits)</code></pre>`},
+
+{title:"Functions", icon:"⚙️", body:`
+<h2>Functions</h2>
+<p>A function is a reusable block of code.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>def greet(name):
+    return "Hello " + name
+
+message = greet("Asha")
+print(message)</code></pre>`},
+
+{title:"Mini Practice", icon:"🎯", body:`
+<h2>Mini Practice</h2>
+<p>Try to predict the output before checking.</p>
+<pre><code>x = 5
+y = 2
+print(x * y + 1)</code></pre>
+<button class="btn primary" onclick="alert('Answer: 11 🎉')">Show Answer</button>
+<p style="margin-top:15px">Challenge: change the values and predict the new result.</p>`},
+
+{title:"Quiz", icon:"🧠", body:`
+<h2>Python Basics Quiz</h2>
+<div id="quiz"></div>
+<button class="btn primary" onclick="finishQuiz()">Check Score</button>
+<div id="score" class="result"></div>`}
+];
+
+let current=0, completed=JSON.parse(localStorage.getItem("pyCompleted")||"[]");
+
+function buildNav(list=lessons){
+ const nav=document.getElementById("nav");
+ nav.innerHTML="";
+ list.forEach((l,i)=>{
+   const real=lessons.indexOf(l);
+   const b=document.createElement("button");
+   b.innerHTML=l.icon+" "+l.title;
+   b.className=real===current?"active":"";
+   b.onclick=()=>showLesson(real);
+   nav.appendChild(b);
+ });
+}
+function showLesson(i){
+ current=i;
+ document.getElementById("content").innerHTML=lessons[i].body;
+ buildNav();
+ if(!completed.includes(i)){completed.push(i);localStorage.setItem("pyCompleted",JSON.stringify(completed))}
+ updateProgress();
+ if(lessons[i].title==="Quiz") buildQuiz();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateProgress(){
+ let pct=Math.round((completed.length/lessons.length)*100);
+ document.getElementById("progress").style.width=pct+"%";
+ document.getElementById("progressText").textContent=pct+"% complete";
+}
+function filterLessons(){
+ const q=document.getElementById("search").value.toLowerCase();
+ buildNav(lessons.filter(l=>l.title.toLowerCase().includes(q)));
+}
+function toggleDark(){document.body.classList.toggle("dark");localStorage.setItem("pyDark",document.body.classList.contains("dark"))}
+function resetProgress(){completed=[];localStorage.removeItem("pyCompleted");updateProgress();showLesson(0)}
+function copyCode(btn){
+ const text=btn.parentElement.innerText.replace("Copy","");
+ navigator.clipboard.writeText(text.trim()).then(()=>{btn.textContent="Copied!";setTimeout(()=>btn.textContent="Copy",1000)})
+}
+
+const questions=[
+ {q:"Which function displays output?",o:["input()","print()","show()","display()"],a:1},
+ {q:"Which symbol assigns a value to a variable?",o:["==","=","=>","!="],a:1},
+ {q:"Which is a Python string?",o:["25","3.14","\"Hello\"","True"],a:2},
+ {q:"Which keyword defines a function?",o:["function","func","def","define"],a:2},
+ {q:"What does range(3) produce for a loop?",o:["1,2,3","0,1,2","0,1,2,3","3 only"],a:1}
+];
+function buildQuiz(){
+ const box=document.getElementById("quiz");
+ box.innerHTML=questions.map((x,i)=>`<div class="card"><b>${i+1}. ${x.q}</b>${x.o.map((v,j)=>`<button class="quiz-option" data-q="${i}" data-a="${j}" onclick="pick(this)">${v}</button>`).join("")}</div>`).join("");
+}
+function pick(btn){
+ document.querySelectorAll(`[data-q="${btn.dataset.q}"]`).forEach(x=>x.classList.remove("wrong","correct"));
+ btn.classList.add("correct");
+ btn.parentElement.dataset.selected=btn.dataset.a;
+}
+function finishQuiz(){
+ let score=0;
+ questions.forEach((x,i)=>{
+   const card=document.querySelectorAll("#quiz .card")[i];
+   if(card.dataset.selected==x.a) score++;
+ });
+ document.getElementById("score").textContent=`Your score: ${score}/${questions.length} ${score>=4?"🏆 Excellent!":"💪 Keep practicing!"}`;
+}
+
+if(localStorage.getItem("pyDark")==="true") document.body.classList.add("dark");
+buildNav();
+showLesson(0);
+</script>
+</body>
+</html>
